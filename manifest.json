@@ -1,0 +1,10 @@
+{
+  "name": "PROJECT SHERLOCK — 3D Co-op Detective RPG",
+  "short_name": "Sherlock 3D",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0284c7",
+  "icons": []
+}

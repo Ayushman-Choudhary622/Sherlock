@@ -10,7 +10,7 @@ export class NetworkManager {
     this.supabase = null;
     this.channel = null;
     this.roomCode = null;
-    this.playerRole = 'A'; // 'A' (Host) or 'B' (Partner)
+    this.playerRole = 'A';
     this.playerName = 'Detective A';
     this.online = false;
     this.lastBroadcast = 0;
@@ -76,7 +76,7 @@ export class NetworkManager {
         .eq('room_code', this.roomCode)
         .maybeSingle();
 
-      if (error || !data) throw new Error('Room not found. Check the Room Code or ask Host to create it.');
+      if (error || !data) throw new Error('Room not found. Check Room Code or ask Partner to create it first.');
 
       await this.supabase
         .from('sherlock_rooms')
@@ -87,7 +87,7 @@ export class NetworkManager {
       return { resumed: true, state: data.story_state };
     } else {
       const saved = localStorage.getItem('sherlock_room_' + this.roomCode);
-      if (!saved) throw new Error('Offline mode: Room not found on this device. Configure free Supabase Cloud Sync to play across two phones.');
+      if (!saved) throw new Error('Offline mode: Room not found on this device.');
       return { resumed: true, state: JSON.parse(saved) };
     }
   }
@@ -117,7 +117,7 @@ export class NetworkManager {
       });
   }
 
-  broadcastMove(pos, rotY, inCar) {
+  broadcastMove(pos, rotY, inCar, carId = null) {
     if (!this.channel) return;
     const now = performance.now();
     if (now - this.lastBroadcast < CONFIG.SYNC_RATE_MS) return;
@@ -125,7 +125,16 @@ export class NetworkManager {
     this.channel.send({
       type: 'broadcast',
       event: 'player_move',
-      payload: { role: this.playerRole, name: this.playerName, x: pos.x, y: pos.y, z: pos.z, rotY, inCar }
+      payload: {
+        role: this.playerRole,
+        name: this.playerName,
+        x: pos.x,
+        y: pos.y,
+        z: pos.z,
+        rotY,
+        inCar,
+        carId
+      }
     });
   }
 
