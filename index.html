@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PROJECT SHERLOCK — 3D Co-op Detective RPG</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- LOBBY OVERLAY -->
+  <div id="lobby-overlay">
+    <div class="lobby-card">
+      <h1>PROJECT SHERLOCK</h1>
+      <p class="lobby-sub">2-Player 3D Open-World Detective RPG • The Meridian Cipher</p>
+
+      <input id="inp-name" placeholder="Your Detective Name (e.g., Detective A)" />
+      <input id="inp-room" placeholder="Room Code (e.g., CASE409)" />
+
+      <div class="row-gap">
+        <button id="btn-create-room" class="btn-primary" style="flex:1;">Create / Resume</button>
+        <button id="btn-join-room" class="btn-secondary" style="flex:1;">Join Partner</button>
+      </div>
+
+      <details class="cloud-box">
+        <summary>Free 2-Player Online Setup (Supabase ₹0)</summary>
+        <p class="muted" style="margin:6px 0;">Paste your free Supabase URL & Anon Key to play live across two phones with permanent cloud save. Leave blank to test solo offline.</p>
+        <div class="col-gap">
+          <input id="sb-url" placeholder="https://xxxx.supabase.co" />
+          <input id="sb-key" placeholder="Supabase Anon Public Key" />
+          <button id="btn-save-cloud" class="btn-secondary">Save Cloud Keys</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- CLEAN MOBILE HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-pill">
+        <div id="hud-chapter" class="gold" style="font-weight:700;">Chapter I</div>
+        <div id="hud-objective" class="muted" style="font-size:0.74rem;">Investigate Police HQ</div>
+        <div style="font-size:0.7rem;color:#64748b;margin-top:2px;">
+          <span id="hud-loc">Police HQ</span> • <span id="hud-room-code">ROOM</span>
+        </div>
+      </div>
+      <div class="hud-top-actions">
+        <button id="btn-open-chat" class="hud-icon-btn">Chat</button>
+        <button id="btn-open-menu" class="hud-icon-btn">Case</button>
+      </div>
+    </div>
+
+    <div id="narrator-bar" class="hidden"></div>
+
+    <!-- Left Touch Joystick -->
+    <div id="joystick-zone"><div id="joystick-knob"></div></div>
+
+    <!-- Right Touch Action Buttons -->
+    <div class="hud-right-actions">
+      <button id="btn-interact" class="action-btn gold-btn hidden">Inspect</button>
+      <button id="btn-share-status" class="action-btn red-btn">SHARE MY STATUS</button>
+      <div class="row-gap">
+        <button id="btn-car" class="action-btn">Car</button>
+        <button id="btn-cam" class="action-btn">Cam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE / JOURNAL / PUZZLES / MAP / CHAT MODAL -->
+  <div id="modal-overlay" class="hidden">
+    <div class="modal-box">
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="journal">Journal</button>
+        <button class="tab-btn" data-tab="evidence">Evidence</button>
+        <button class="tab-btn" data-tab="puzzles">Puzzles</button>
+        <button class="tab-btn" data-tab="deduction">Deduction</button>
+        <button class="tab-btn" data-tab="map">Map</button>
+        <button class="tab-btn" data-tab="chat">Chat</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+        <button id="btn-close-modal" class="tab-btn" style="background:#7f1d1d;color:#fff;margin-left:auto;">X</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
